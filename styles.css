@@ -529,10 +529,21 @@ li { margin-bottom: 6px; }
 /* Gaming intro after the artwork gallery needs clear separation. */
 .gaming-intro { margin-top: 24px; }
 
-/* Play-time screenshot at quarter of its native 302x130 size,
-   inline in the Dota bullet. */
+/* Small square game icons (64px files) shown at 32x32 in the
+   favourite-games bullets. */
+.game-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 8px;
+  border-radius: 6px;
+}
+
+/* Play-time screenshot, slightly larger than a quarter of its
+   native 302x130 size, inline in the Dota bullet. */
 .dota-img {
-  width: 75px;
+  width: 90px;
   height: auto;
   vertical-align: middle;
   margin-left: 8px;
