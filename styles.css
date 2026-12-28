@@ -94,11 +94,17 @@ h1, h2, h3, button {
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--text);
   text-decoration: none;
 }
+
+.brand svg { display: block; }
+
+.brand:hover { color: var(--accent); }
 
 .site-nav {
   display: flex;
@@ -233,6 +239,15 @@ li { margin-bottom: 6px; }
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: var(--shadow);
+}
+
+/* Visible name under the avatar, above the social links. */
+.hero-name {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .hero-side {
