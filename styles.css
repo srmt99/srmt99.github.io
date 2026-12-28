@@ -221,6 +221,9 @@ li { margin-bottom: 6px; }
 }
 
 .lead { font-size: 1.12rem; }
+
+/* Welcome intro paragraphs are justified. */
+.hero p { text-align: justify; }
 .meta { color: var(--muted); font-size: 0.95rem; }
 .section-intro { color: var(--muted); }
 
@@ -521,6 +524,16 @@ li { margin-bottom: 6px; }
   height: auto;
   border-radius: var(--radius);
   margin-bottom: 20px;
+}
+
+/* Small hobby screenshots (e.g. play-time stats) are not blown up
+   to full container width. */
+.hobby-img {
+  display: block;
+  width: 100%;
+  max-width: 302px;
+  height: auto;
+  border-radius: var(--radius);
 }
 
 .gallery {
