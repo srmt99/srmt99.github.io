@@ -526,14 +526,17 @@ li { margin-bottom: 6px; }
   margin-bottom: 20px;
 }
 
-/* Small hobby screenshots (e.g. play-time stats) are not blown up
-   to full container width. */
-.hobby-img {
-  display: block;
-  width: 100%;
-  max-width: 302px;
+/* Gaming intro after the artwork gallery needs clear separation. */
+.gaming-intro { margin-top: 24px; }
+
+/* Play-time screenshot at quarter of its native 302x130 size,
+   inline in the Dota bullet. */
+.dota-img {
+  width: 75px;
   height: auto;
-  border-radius: var(--radius);
+  vertical-align: middle;
+  margin-left: 8px;
+  border-radius: 6px;
 }
 
 .gallery {
