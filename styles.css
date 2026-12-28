@@ -319,7 +319,9 @@ li { margin-bottom: 6px; }
 }
 
 /* Short dotted continuations beyond both ends of the solid line:
-   three dots each, fading outward (strongest nearest the line). */
+   three dots each, fading outward. The dot nearest the line uses the
+   line's own colour (--border); each farther dot mixes in more
+   transparency, so none is stronger than the line itself. */
 .timeline::before,
 .timeline::after {
   content: "";
@@ -334,17 +336,17 @@ li { margin-bottom: 6px; }
 .timeline::before {
   top: -16px;
   background-image:
-    radial-gradient(circle at 50% 3px, color-mix(in srgb, var(--muted) 30%, transparent) 1.2px, transparent 1.8px),
-    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--muted) 50%, transparent) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 50% 17px, color-mix(in srgb, var(--muted) 70%, transparent) 1.8px, transparent 2.4px);
+    radial-gradient(circle at 50% 3px, color-mix(in srgb, var(--border) 35%, transparent) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--border) 65%, transparent) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 50% 17px, var(--border) 1.8px, transparent 2.4px);
 }
 
 .timeline::after {
   bottom: -16px;
   background-image:
-    radial-gradient(circle at 50% 3px, color-mix(in srgb, var(--muted) 70%, transparent) 1.8px, transparent 2.4px),
-    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--muted) 50%, transparent) 1.5px, transparent 2.1px),
-    radial-gradient(circle at 50% 17px, color-mix(in srgb, var(--muted) 30%, transparent) 1.2px, transparent 1.8px);
+    radial-gradient(circle at 50% 3px, var(--border) 1.8px, transparent 2.4px),
+    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--border) 65%, transparent) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 50% 17px, color-mix(in srgb, var(--border) 35%, transparent) 1.2px, transparent 1.8px);
 }
 
 .timeline-item {
