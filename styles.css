@@ -374,14 +374,17 @@ li { margin-bottom: 6px; }
   outline-offset: 2px;
 }
 
-/* Duration label in front of the title, e.g. 2yr, 3mo. */
+/* Duration label between the centre dot and the logo, e.g. 2yr, 8mo.
+   order: -1 puts it line-side of the logo on both parities: first in
+   a normal row (even items, and all items on mobile), and visually
+   last under the odd items' row-reverse. */
 .timeline-duration {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--muted);
-  margin-right: 10px;
   white-space: nowrap;
+  order: -1;
 }
 
 .timeline-title {

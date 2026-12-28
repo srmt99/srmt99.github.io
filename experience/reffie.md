@@ -1,7 +1,7 @@
 ---
 layout: experience
 title: Product Engineer
-eyebrow: <span data-present-start='2026-04-01'>present (8mo)</span> &middot; Reffie
+eyebrow: <span data-present-start='2026-04-01'>8mo</span> &middot; Reffie
 description: Product Engineer at Reffie (Toronto), since Apr 2026 — full-stack development of an AI-powered SaaS platform for landlords.
 permalink: /experience/reffie/
 ---

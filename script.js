@@ -54,7 +54,7 @@
   }
   syncThemeToggle();
 
-  // "present (xmo)" labels: count whole months from data-present-start
+  // Current-role duration labels (data-present-start): whole months
   // (YYYY-MM-DD) to today so current-role durations stay up to date.
   document.querySelectorAll("[data-present-start]").forEach(function (el) {
     var start = new Date(el.getAttribute("data-present-start") + "T00:00:00");
@@ -63,6 +63,6 @@
     var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
     if (now.getDate() < start.getDate()) months--;
     if (months < 0) months = 0;
-    el.textContent = "present (" + months + "mo)";
+    el.textContent = months + "mo";
   });
 })();
