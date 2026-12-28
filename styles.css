@@ -245,8 +245,6 @@ li { margin-bottom: 6px; }
   box-shadow: var(--shadow);
 }
 
-.interests { color: var(--muted); }
-
 .hero-side {
   display: flex;
   flex-direction: column;
@@ -477,7 +475,6 @@ li { margin-bottom: 6px; }
   }
 
   .hero .social-links { justify-content: center; }
-  .interests { text-align: left; }
 
   .exp-card { flex-direction: column; }
   .exp-img, .exp-img-small { width: 100%; max-width: 100%; }
