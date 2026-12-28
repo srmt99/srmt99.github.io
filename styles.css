@@ -333,8 +333,12 @@ li { margin-bottom: 6px; }
 /* Odd items sit left of the line (head right-aligned), even right.
    The head/body take half the width; the dot stays on the centre. */
 .timeline-item:nth-child(odd) .timeline-head {
-  width: 50%;
-  margin-right: auto;
+  /* Shrink-to-fit so only the logo/text area is clickable; the
+     auto/50% margins push it against the centre line. */
+  width: fit-content;
+  max-width: 50%;
+  margin-left: auto;
+  margin-right: 50%;
   padding-right: 24px;
 }
 
@@ -345,8 +349,9 @@ li { margin-bottom: 6px; }
 }
 
 .timeline-item:nth-child(even) .timeline-head {
-  width: 50%;
-  margin-left: auto;
+  width: fit-content;
+  max-width: 50%;
+  margin-left: 50%;
   padding-left: 24px;
 }
 
@@ -591,7 +596,8 @@ li { margin-bottom: 6px; }
 
   .timeline-item:nth-child(odd) .timeline-head,
   .timeline-item:nth-child(even) .timeline-head {
-    width: auto;
+    width: fit-content;
+    max-width: 100%;
     margin: 0;
     padding: 0 0 0 34px;
     text-align: left;
