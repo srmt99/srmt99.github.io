@@ -89,8 +89,8 @@ h1, h2, h3, button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 8px;
+  padding-bottom: 8px;
 }
 
 .brand {
@@ -120,7 +120,7 @@ h1, h2, h3, button {
 .site-nav a.nav-cta {
   color: #fff;
   background: var(--accent);
-  padding: 7px 16px;
+  padding: 5px 14px;
   border-radius: 999px;
   font-weight: 600;
 }
@@ -153,7 +153,7 @@ h1, h2, h3, button {
   position: relative;
   display: inline-block;
   width: 52px;
-  height: 28px;
+  height: 24px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--border);
@@ -182,8 +182,8 @@ h1, h2, h3, button {
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 1px 3px rgb(15 23 42 / 0.3);
@@ -191,7 +191,7 @@ h1, h2, h3, button {
 }
 
 .theme-switch[aria-checked="true"] .theme-switch-knob {
-  transform: translateX(24px);
+  transform: translateX(28px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -293,7 +293,7 @@ li { margin-bottom: 6px; }
 /* Sections */
 .section {
   padding-top: 48px;
-  scroll-margin-top: 84px;
+  scroll-margin-top: 64px;
 }
 
 /* Experience */
