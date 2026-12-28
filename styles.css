@@ -285,9 +285,9 @@ li { margin-bottom: 6px; }
 }
 
 /* Experience timeline: centred line, items alternate left/right;
-   newest at top. Each title expands (native <details>) to its
-   thumbnail + details. Item heads are "duration + title", subtitle
-   below. On narrow screens it collapses to a single left line. */
+   newest at top. Each head (logo + "duration + title" + subtitle)
+   links to a detail page opened in a new tab. On narrow screens it
+   collapses to a single left line. */
 .timeline {
   position: relative;
   list-style: none;
@@ -317,17 +317,19 @@ li { margin-bottom: 6px; }
 
 /* Odd items sit left of the line (head right-aligned), even right.
    The head/body take half the width; the dot stays on the centre. */
-.timeline-item:nth-child(odd) .timeline-head,
-.timeline-item:nth-child(odd) .timeline-body {
+.timeline-item:nth-child(odd) .timeline-head {
   width: 50%;
   margin-right: auto;
   padding-right: 36px;
 }
 
-.timeline-item:nth-child(odd) .timeline-head { text-align: right; }
+.timeline-item:nth-child(odd) .timeline-head {
+  text-align: right;
+  /* Logo first in the row sits nearest the centre line on both sides. */
+  flex-direction: row-reverse;
+}
 
-.timeline-item:nth-child(even) .timeline-head,
-.timeline-item:nth-child(even) .timeline-body {
+.timeline-item:nth-child(even) .timeline-head {
   width: 50%;
   margin-left: auto;
   padding-left: 36px;
@@ -355,11 +357,16 @@ li { margin-bottom: 6px; }
 }
 
 .timeline-head {
-  list-style: none;
-  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.timeline-head::-webkit-details-marker { display: none; }
+.timeline-headtext { min-width: 0; }
+
+.timeline-head:hover .timeline-title { color: var(--accent); }
 
 .timeline-head:focus-visible {
   outline: 3px solid var(--accent);
@@ -389,36 +396,23 @@ li { margin-bottom: 6px; }
   margin-top: 1px;
 }
 
-.timeline-body {
-  margin-top: 14px;
-  font-size: 0.92rem;
-  text-align: left;
-}
-
-.timeline-body p:last-child,
-.timeline-body ul:last-child { margin-bottom: 0; }
-
-/* Company logos in expanded items: uniform height on a white tile so
+/* Company logos in item heads: uniform height on a white tile so
    transparent/dark wordmarks stay readable in both themes. */
 .timeline-logo {
   display: block;
-  height: 56px;
+  flex: none;
+  height: 48px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   background: #fff;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  margin-bottom: 14px;
 }
 
-@keyframes timeline-in {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: none; }
-}
-
-.timeline-details[open] .timeline-body { animation: timeline-in 0.18s ease; }
+/* Logos on experience detail pages render larger than in the timeline. */
+.prose img.timeline-logo { height: 72px; }
 
 /* Project cards */
 .card-grid {
@@ -574,9 +568,7 @@ li { margin-bottom: 6px; }
   .timeline-item:last-child { margin-bottom: 0; }
 
   .timeline-item:nth-child(odd) .timeline-head,
-  .timeline-item:nth-child(odd) .timeline-body,
-  .timeline-item:nth-child(even) .timeline-head,
-  .timeline-item:nth-child(even) .timeline-body {
+  .timeline-item:nth-child(even) .timeline-head {
     width: auto;
     margin: 0;
     padding: 0 0 0 34px;
@@ -584,6 +576,8 @@ li { margin-bottom: 6px; }
   }
 
   .timeline-item::before { left: 12px; }
+
+  .timeline-item:nth-child(odd) .timeline-head { flex-direction: row; }
 
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery img { height: 200px; }
@@ -594,5 +588,4 @@ li { margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
-  .timeline-details[open] .timeline-body { animation: none; }
 }
