@@ -117,16 +117,6 @@ h1, h2, h3, button {
   color: var(--accent);
 }
 
-.site-nav a.nav-cta {
-  color: #fff;
-  background: var(--accent);
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-weight: 600;
-}
-
-.site-nav a.nav-cta:hover { background: var(--accent-dark); }
-
 .nav-toggle {
   display: none;
   background: none;
@@ -464,7 +454,6 @@ li { margin-bottom: 6px; }
 
   .site-nav.open { display: flex; }
   .site-nav a { padding: 8px 0; }
-  .site-nav a.nav-cta { text-align: center; margin-top: 6px; }
   .theme-switch { margin-top: 8px; align-self: flex-start; }
 
   .hero {
