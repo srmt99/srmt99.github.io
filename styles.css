@@ -529,8 +529,14 @@ li { margin-bottom: 6px; }
 /* Gaming intro after the artwork gallery needs clear separation. */
 .gaming-intro { margin-top: 24px; }
 
-/* Small square game icons (64px files) shown at 32x32 in the
-   favourite-games bullets. */
+/* Favourite-games list: no bullet markers, just a slight indent. */
+.game-list {
+  list-style: none;
+  padding-left: 24px;
+}
+
+/* Small square Steam app icons (native 32x32) in the
+   favourite-games list. */
 .game-logo {
   width: 32px;
   height: 32px;
