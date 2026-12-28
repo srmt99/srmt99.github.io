@@ -415,12 +415,6 @@ li { margin-bottom: 6px; }
 
 .timeline-details[open] .timeline-body { animation: timeline-in 0.18s ease; }
 
-.ta-list {
-  columns: 2;
-  column-gap: 28px;
-  font-size: 0.95rem;
-}
-
 /* Project cards */
 .card-grid {
   display: grid;
@@ -586,7 +580,6 @@ li { margin-bottom: 6px; }
 
   .timeline-item::before { left: 12px; }
 
-  .ta-list { columns: 1; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery img { height: 200px; }
 
