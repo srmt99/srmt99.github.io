@@ -10,6 +10,8 @@
   --accent-dark: #1d4ed8;
   --radius: 16px;
   --shadow: 0 1px 3px rgb(15 23 42 / 0.08), 0 8px 24px rgb(15 23 42 / 0.06);
+  /* The one font used across the whole site (system stack, per-platform). */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 /* Dark theme: follows the OS by default, or when explicitly toggled on.
@@ -48,9 +50,13 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
+}
+
+h1, h2, h3, button {
+  font-family: var(--font-sans);
 }
 
 .container {
@@ -202,11 +208,10 @@ ul { margin: 0 0 14px; padding-left: 22px; }
 li { margin-bottom: 6px; }
 
 .eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--text);
   margin-bottom: 8px;
 }
 
