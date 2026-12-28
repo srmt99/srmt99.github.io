@@ -11,6 +11,9 @@ GitHub Pages and reachable at both `srmt99.github.io` and `srmt.dev`.
 - `_includes/header.html`, `footer.html`, `social-links.html` — shared blocks
 - `_posts/` — thoughts posts (Markdown); `blog/index.html` (route stays `/blog/`) lists them automatically
 - `projects/*.md` — project detail pages using the `project` layout
+- `experience/*.md` — experience detail pages using the `experience` layout
+  (opened in a new tab from the home-page timeline)
+- `index.html` — the home page (hero, timeline, projects, hobbies)
 - `styles.css`, `script.js`, `data/` — static assets, shared by every page
 
 Header, nav, and footer live in exactly one place each. Change them there
@@ -30,7 +33,10 @@ permalink: /blog/<slug>/
 
 Write in **Markdown** like this.
 Images: put files in `data/` and reference them as
-`{{ '/data/your-image.jpg' | relative_url }}`.
+`{{ '/data/your-image.jpg' | relative_url }}`. Everything in `data/` is
+published exactly as committed — strip image metadata first (e.g.
+`exiftool -all= -overwrite_original data/your-image.jpg`) and never put
+private files there.
 ```
 
 The Thoughts index (`/blog/`) is generated from `site.posts`, newest first —
@@ -70,3 +76,26 @@ bundle exec jekyll serve   # http://127.0.0.1:4000
 
 Local Jekyll may be version 4 while GitHub Pages uses its pinned 3.x —
 templates here deliberately stick to features common to both.
+
+## Deploying changes
+
+GitHub Pages builds the `main` branch of `srmt99/srmt99.github.io`
+automatically on every push — there is no Actions workflow or manual
+deploy step. Pages serves it at `srmt.dev` via the custom domain above.
+
+1. Make your edit.
+2. If `styles.css` or `script.js` changed, bump the `?v=NN` query on
+   **both** asset links in `_layouts/default.html` (currently `v36`) —
+   otherwise browsers/CDN keep serving the stale cached files.
+3. Optional sanity check: `bundle exec jekyll build` (with the Homebrew
+   Ruby `PATH` from "Local preview"). `_site/`, `.jekyll-cache/`, and
+   `Gemfile.lock` are gitignored; delete them before committing if in doubt.
+4. `git add` / `git commit` / `git push origin main`.
+5. Wait for the Pages build to finish (usually ~1 minute), then hard-refresh:
+
+   ```sh
+   gh api repos/srmt99/srmt99.github.io/pages --jq .status   # until it prints "built"
+   ```
+
+This README is excluded in `_config.yml` (`exclude: README.md`), so it
+renders on the GitHub repo page but returns 404 on `srmt.dev`.
