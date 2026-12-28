@@ -8,6 +8,7 @@
       <a href="{{ '/' | relative_url }}#projects"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/' | relative_url }}#hobbies">Hobbies</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle day/night mode">Dark</button>
       <a class="nav-cta" href="{{ '/data/CV_Soroush_Mortazavi.pdf' | relative_url }}">CV</a>
     </nav>
   </div>

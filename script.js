@@ -19,4 +19,40 @@
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
+  // Day/night toggle. No saved choice and no data-theme attribute means
+  // "follow the OS" (handled in CSS); clicking sets an explicit theme.
+  var themeToggle = document.getElementById("theme-toggle");
+  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function effectiveTheme() {
+    var explicit = document.documentElement.dataset.theme;
+    if (explicit === "dark" || explicit === "light") return explicit;
+    return darkQuery.matches ? "dark" : "light";
+  }
+
+  function syncThemeToggle() {
+    if (!themeToggle) return;
+    var isDark = effectiveTheme() === "dark";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.textContent = isDark ? "Light" : "Dark";
+  }
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", function () {
+      var next = effectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem("srmt-theme", next);
+      } catch (e) { /* preference just won't persist */ }
+      syncThemeToggle();
+    });
+  }
+
+  if (darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", function () {
+      if (!document.documentElement.dataset.theme) syncThemeToggle();
+    });
+  }
+  syncThemeToggle();
 })();

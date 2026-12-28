@@ -12,8 +12,10 @@
   --shadow: 0 1px 3px rgb(15 23 42 / 0.08), 0 8px 24px rgb(15 23 42 / 0.06);
 }
 
+/* Dark theme: follows the OS by default, or when explicitly toggled on.
+   An explicit light choice ([data-theme="light"]) overrides the OS. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b1120;
     --surface: #111827;
     --text: #e5e7eb;
@@ -23,6 +25,17 @@
     --accent-dark: #93c5fd;
     --shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --accent: #60a5fa;
+  --accent-dark: #93c5fd;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
 }
 
 * { box-sizing: border-box; }
@@ -109,6 +122,24 @@ body {
   line-height: 1;
   padding: 6px 12px;
   cursor: pointer;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 /* Links and text */
@@ -360,6 +391,7 @@ li { margin-bottom: 6px; }
   .site-nav.open { display: flex; }
   .site-nav a { padding: 8px 0; }
   .site-nav a.nav-cta { text-align: center; margin-top: 6px; }
+  .theme-toggle { margin-top: 8px; align-self: flex-start; }
 
   .hero {
     flex-direction: column;
