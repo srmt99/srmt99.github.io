@@ -284,33 +284,108 @@ li { margin-bottom: 6px; }
   scroll-margin-top: 64px;
 }
 
-/* Experience */
-.exp-card {
-  display: flex;
-  gap: 28px;
-  align-items: flex-start;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px;
-  margin-bottom: 20px;
+/* Experience timeline: newest at top, line down to earlier roles.
+   Each title expands (native <details>) to its thumbnail + details. */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.exp-text { flex: 1; min-width: 0; }
-.exp-text p:last-child,
-.exp-text ul:last-child { margin-bottom: 0; }
+.timeline-item {
+  position: relative;
+  padding-left: 36px;
+  margin-bottom: 30px;
+}
 
-.exp-img {
-  width: 260px;
-  max-width: 40%;
+.timeline-item:last-child { margin-bottom: 0; }
+
+/* Dot on the line; the Present node is filled with the accent colour. */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--muted);
+}
+
+.timeline-item-now::before {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Vertical segment from this dot down to the next item. */
+.timeline-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 13px;
+  bottom: -43px;
+  width: 2px;
+  background: var(--border);
+}
+
+.timeline-head {
+  list-style: none;
+  cursor: pointer;
+}
+
+.timeline-head::-webkit-details-marker { display: none; }
+
+.timeline-head:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.timeline-title {
+  margin: 0;
+  display: inline;
+}
+
+.timeline-title::after {
+  content: " +";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.timeline-details[open] .timeline-title::after { content: " \2212"; }
+
+.timeline-sub {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 2px;
+}
+
+.timeline-body {
+  margin-top: 16px;
+  max-width: 680px;
+}
+
+.timeline-body p:last-child,
+.timeline-body ul:last-child { margin-bottom: 0; }
+
+.timeline-img {
+  display: block;
+  width: 320px;
+  max-width: 100%;
   height: auto;
   border-radius: 12px;
   object-fit: cover;
-  flex-shrink: 0;
+  margin-bottom: 16px;
 }
 
-.exp-img-small { width: 170px; }
+@keyframes timeline-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.timeline-details[open] .timeline-body { animation: timeline-in 0.18s ease; }
 
 .ta-list {
   columns: 2;
@@ -465,9 +540,6 @@ li { margin-bottom: 6px; }
 
   .hero .social-links { justify-content: center; }
 
-  .exp-card { flex-direction: column; }
-  .exp-img, .exp-img-small { width: 100%; max-width: 100%; }
-
   .ta-list { columns: 1; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .gallery img { height: 200px; }
@@ -478,4 +550,5 @@ li { margin-bottom: 6px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card { transition: none; }
+  .timeline-details[open] .timeline-body { animation: none; }
 }
