@@ -1,5 +1,17 @@
 // Mobile nav toggle + footer year. Defensive: pages may differ.
 (function () {
+  // Floating navbar: past 100px of scroll the header slab fades out
+  // and the controls spread to the viewport edges; near the top the
+  // contained bar returns.
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var updateHeader = function () {
+      header.classList.toggle("is-floating", window.scrollY > 100);
+    };
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    updateHeader();
+  }
+
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.getElementById("site-nav");
   if (toggle && nav) {
