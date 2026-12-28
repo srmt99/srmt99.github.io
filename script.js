@@ -1,51 +1,22 @@
-const contentEl = document.getElementById("content");
-const navLinks = Array.from(document.querySelectorAll("#section-links [data-section]"));
-
-function render(section) {
-    const template = document.getElementById(`tmpl-${section}`);
-    if (!template) {
-        return;
-    }
-
-    contentEl.innerHTML = "";
-    contentEl.appendChild(template.content.cloneNode(true));
-    const navSection = section === "masc-thesis" || section === "solar-tool" ? "projects" : section;
-    setActiveNav(navSection);
-}
-
-function setActiveNav(section) {
-    navLinks.forEach((link) => {
-        if (link.dataset.section === section) {
-            link.classList.add("active");
-        } else {
-            link.classList.remove("active");
-        }
+// Mobile nav toggle + footer year. Defensive: pages may differ.
+(function () {
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", String(open));
     });
-}
-
-navLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-        event.preventDefault();
-        render(link.dataset.section);
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
     });
-});
+  }
 
-document.addEventListener("click", (event) => {
-    const target = event.target.closest("[data-section], [data-action]");
-    if (!target) {
-        return;
-    }
-
-    if (target.dataset.action) {
-        event.preventDefault();
-        render(target.dataset.action);
-        return;
-    }
-
-    if (target.dataset.section && !target.closest("#section-links")) {
-        event.preventDefault();
-        render(target.dataset.section);
-    }
-});
-
-render("home");
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+})();
