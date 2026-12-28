@@ -211,7 +211,7 @@ li { margin-bottom: 6px; }
   font-family: var(--font-sans);
   font-size: inherit;
   font-weight: 400;
-  color: var(--text);
+  color: inherit;
   margin-bottom: 8px;
 }
 
