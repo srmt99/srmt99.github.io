@@ -309,18 +309,42 @@ li { margin-bottom: 6px; }
   margin: 0 auto;
   padding: 0;
   max-width: 880px;
+  /* Central vertical line, inset 8px at both ends (drawn as a
+     centred background strip so ::before/::after can hold the
+     dotted caps beyond its ends). */
+  background-image: linear-gradient(var(--border), var(--border));
+  background-size: 2px calc(100% - 16px);
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-/* Central vertical line. */
-.timeline::before {
+/* Short dotted continuations beyond both ends of the solid line:
+   three dots each, fading outward (strongest nearest the line). */
+.timeline::before,
+.timeline::after {
   content: "";
   position: absolute;
   left: 50%;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
+  width: 4px;
+  height: 20px;
   transform: translateX(-50%);
-  background: var(--border);
+  background-repeat: no-repeat;
+}
+
+.timeline::before {
+  top: -16px;
+  background-image:
+    radial-gradient(circle at 50% 3px, color-mix(in srgb, var(--muted) 30%, transparent) 1.2px, transparent 1.8px),
+    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--muted) 50%, transparent) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 50% 17px, color-mix(in srgb, var(--muted) 70%, transparent) 1.8px, transparent 2.4px);
+}
+
+.timeline::after {
+  bottom: -16px;
+  background-image:
+    radial-gradient(circle at 50% 3px, color-mix(in srgb, var(--muted) 70%, transparent) 1.8px, transparent 2.4px),
+    radial-gradient(circle at 50% 10px, color-mix(in srgb, var(--muted) 50%, transparent) 1.5px, transparent 2.1px),
+    radial-gradient(circle at 50% 17px, color-mix(in srgb, var(--muted) 30%, transparent) 1.2px, transparent 1.8px);
 }
 
 .timeline-item {
@@ -615,7 +639,9 @@ li { margin-bottom: 6px; }
   .hero .social-links { justify-content: center; }
 
   /* Timeline collapses to a single line at the left on small screens. */
-  .timeline::before { left: 12px; transform: translateX(-50%); }
+  .timeline { background-position: 11px center; }
+  .timeline::before,
+  .timeline::after { left: 12px; }
 
   .timeline-item { margin: 0 0 26px; }
   .timeline-item:last-child { margin-bottom: 0; }
