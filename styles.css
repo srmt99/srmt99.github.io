@@ -82,7 +82,6 @@ h1, h2, h3, button {
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
-  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .header-inner {
@@ -92,33 +91,6 @@ h1, h2, h3, button {
   gap: 16px;
   padding-top: 8px;
   padding-bottom: 8px;
-  transition: padding 0.25s ease;
-}
-
-/* Scrolled state (toggled from script.js past 100px): the slab
-   disappears and the controls spread to the viewport edges,
-   sitting in the page gutters with no background. */
-.site-header.is-floating {
-  background: transparent;
-  backdrop-filter: none;
-  border-bottom-color: transparent;
-}
-
-.site-header.is-floating .header-inner {
-  padding-top: 6px;
-  padding-bottom: 6px;
-}
-
-/* Glide the controls out to the viewport edges (the amount the
-   centred 1080px container is inset from each edge), so they sit
-   in the page gutters. No travel once the viewport is narrower
-   than the container. */
-.site-header.is-floating .brand {
-  transform: translateX(min(0px, calc((1080px - 100vw) / 2)));
-}
-
-.site-header.is-floating .site-nav {
-  transform: translateX(max(0px, calc((100vw - 1080px) / 2)));
 }
 
 .brand {
@@ -128,7 +100,6 @@ h1, h2, h3, button {
   font-size: 1.05rem;
   color: var(--text);
   text-decoration: none;
-  transition: transform 0.25s ease;
 }
 
 .brand svg { display: block; }
@@ -139,7 +110,6 @@ h1, h2, h3, button {
   display: flex;
   align-items: center;
   gap: 22px;
-  transition: transform 0.25s ease;
 }
 
 .site-nav a {
@@ -222,11 +192,7 @@ h1, h2, h3, button {
 
 @media (prefers-reduced-motion: reduce) {
   .theme-switch-track,
-  .theme-switch-knob,
-  .site-header,
-  .header-inner,
-  .brand,
-  .site-nav { transition: none; }
+  .theme-switch-knob { transition: none; }
 }
 
 /* Links and text */
