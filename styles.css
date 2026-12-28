@@ -408,6 +408,21 @@ li { margin-bottom: 6px; }
   margin-bottom: 14px;
 }
 
+/* Company logos in expanded items: uniform height on a white tile so
+   transparent/dark wordmarks stay readable in both themes. */
+.timeline-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  background: #fff;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
 @keyframes timeline-in {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
