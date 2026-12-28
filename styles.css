@@ -196,7 +196,7 @@ h1, h2, h3, button {
 }
 
 /* Links and text */
-a { color: var(--accent); }
+a { color: var(--accent); text-decoration: none; }
 a:hover { color: var(--accent-dark); }
 
 a:focus-visible,
@@ -440,6 +440,18 @@ li { margin-bottom: 6px; }
 
 /* Logos on experience detail pages render larger than in the timeline. */
 .prose img.timeline-logo { height: 72px; }
+
+/* Detail-page logo sits inline in front of the title, same line. */
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.prose .detail-title h1 {
+  margin: 0;
+  min-width: 0;
+}
 
 /* Project cards */
 .card-grid {

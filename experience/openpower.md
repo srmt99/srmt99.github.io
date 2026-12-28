@@ -4,9 +4,9 @@ title: ML Engineer
 eyebrow: 2yr &middot; Open-Power
 description: ML Engineer at Open-Power — solar panel detection ML tool and solar energy prediction models.
 permalink: /experience/openpower/
+logo: /data/openpower-logo.png
+logo_alt: Open-Power logo
 ---
-
-<img class="timeline-logo" src="{{ '/data/openpower-logo.png' | relative_url }}" alt="Open-Power logo">
 
 <p class="meta">ML Engineer at <a href="https://www.linkedin.com/company/open-power-uk/">Open-Power</a>, renewable energy power generation &middot; Fall 2023 &ndash; Fall 2025</p>
 

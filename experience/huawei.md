@@ -4,9 +4,9 @@ title: Cloud Engineer
 eyebrow: 6mo &middot; Huawei Canada
 description: Cloud Engineer at Huawei Canada (Markham) — Kubernetes-based microservices and an autoscaler optimization engine.
 permalink: /experience/huawei/
+logo: /data/huawei-logo.png
+logo_alt: Huawei logo
 ---
-
-<img class="timeline-logo" src="{{ '/data/huawei-logo.png' | relative_url }}" alt="Huawei logo">
 
 <p class="meta">Cloud Engineer at Huawei Canada, Markham &middot; Aug 2025 &ndash; Mar 2026</p>
 
