@@ -5,3 +5,8 @@ description: >-
 url: https://srmt.dev
 baseurl: ""
 markdown: kramdown
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
