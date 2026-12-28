@@ -9,6 +9,8 @@ This project involved developing an online ML-based tool to scan and extract sol
 satellite data. We also created a dashboard to view, organize, and tag these solar panels, as well
 as extract further information based on their location, size, and other characteristics.
 
+<img class="detail-img" src="{{ '/data/solar.jpg' | relative_url }}" alt="Solar panel detection and solar energy prediction">
+
 The dashboard allows users to interact with the data, visualize solar panels on satellite images,
 and gain insights on potential energy output, panel efficiency, and more.
 

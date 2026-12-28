@@ -13,4 +13,6 @@ Using a combination of Monte-Carlo Tree Search and neural networks, inspired by 
 [AlphaGo Zero framework](https://www.nature.com/articles/nature24270){: target="_blank" rel="noopener"},
 I developed a way to satisfy complex LTLf tasks.
 
+<img class="detail-img" src="{{ '/data/RRL-LTL_sample.png' | relative_url }}" alt="Robust reinforcement learning for LTLf tasks">
+
 <img class="detail-img" src="{{ '/data/RRL-LTLF.png' | relative_url }}" alt="Illustration of RL for LTLf tasks">
