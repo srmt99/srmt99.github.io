@@ -336,14 +336,15 @@ li { margin-bottom: 6px; }
 }
 
 /* Dot anchored at the same 50% as the line, so it stays centred on it;
-   the Present node is filled accent. */
+   top: 50% centres it vertically on the item head (the item's only
+   in-flow child). The Present node is filled accent. */
 .timeline-item::before {
   content: "";
   position: absolute;
   z-index: 1;
   left: 50%;
-  transform: translateX(-50%);
-  top: 4px;
+  top: 50%;
+  transform: translate(-50%, -50%);
   width: 14px;
   height: 14px;
   border-radius: 50%;
