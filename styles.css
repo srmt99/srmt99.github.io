@@ -366,7 +366,7 @@ li { margin-bottom: 6px; }
   outline-offset: 2px;
 }
 
-/* Duration label in front of the title, e.g. 2Y, 3M, 4Y6M. */
+/* Duration label in front of the title, e.g. 2yr, 3mo. */
 .timeline-duration {
   font-size: 0.78rem;
   font-weight: 600;
