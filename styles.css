@@ -377,6 +377,20 @@ li { margin-bottom: 6px; }
   border-color: var(--accent);
 }
 
+/* "present" label on the far side of the current role's dot, mirroring
+   the duration's distance from the centre on the near side. Styled like
+   the item subtitle below the title. */
+.timeline-present {
+  position: absolute;
+  left: calc(50% + 18px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .timeline-head {
   display: flex;
   align-items: center;
@@ -616,6 +630,11 @@ li { margin-bottom: 6px; }
   }
 
   .timeline-item::before { left: 12px; }
+
+  /* On mobile the line is at the left, so "present" sits right of the
+     dot over the content side; shift the current head clear of it. */
+  .timeline-present { left: 30px; }
+  .timeline-item.timeline-item-now:nth-child(odd) .timeline-head { padding-left: 100px; }
 
   .timeline-item:nth-child(odd) .timeline-head { flex-direction: row; }
 
