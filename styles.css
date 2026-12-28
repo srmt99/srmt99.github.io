@@ -310,30 +310,37 @@ li { margin-bottom: 6px; }
 
 .timeline-item {
   position: relative;
-  width: 50%;
   margin-bottom: 28px;
 }
 
 .timeline-item:last-child { margin-bottom: 0; }
 
-/* Odd items sit left of the line (text right-aligned), even right. */
-.timeline-item:nth-child(odd) {
+/* Odd items sit left of the line (head right-aligned), even right.
+   The head/body take half the width; the dot stays on the centre. */
+.timeline-item:nth-child(odd) .timeline-head,
+.timeline-item:nth-child(odd) .timeline-body {
+  width: 50%;
   margin-right: auto;
   padding-right: 36px;
-  text-align: right;
 }
 
-.timeline-item:nth-child(even) {
+.timeline-item:nth-child(odd) .timeline-head { text-align: right; }
+
+.timeline-item:nth-child(even) .timeline-head,
+.timeline-item:nth-child(even) .timeline-body {
+  width: 50%;
   margin-left: auto;
   padding-left: 36px;
-  text-align: left;
 }
 
-/* Dot centred on the line; the Present node is filled accent. */
+/* Dot anchored at the same 50% as the line, so it stays centred on it;
+   the Present node is filled accent. */
 .timeline-item::before {
   content: "";
   position: absolute;
   z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
   top: 4px;
   width: 14px;
   height: 14px;
@@ -341,9 +348,6 @@ li { margin-bottom: 6px; }
   background: var(--surface);
   border: 2px solid var(--muted);
 }
-
-.timeline-item:nth-child(odd)::before { right: -7px; }
-.timeline-item:nth-child(even)::before { left: -7px; }
 
 .timeline-item-now::before {
   background: var(--accent);
@@ -565,21 +569,22 @@ li { margin-bottom: 6px; }
   .hero .social-links { justify-content: center; }
 
   /* Timeline collapses to a single line at the left on small screens. */
-  .timeline::before { left: 11px; transform: none; }
+  .timeline::before { left: 12px; transform: translateX(-50%); }
 
-  .timeline-item,
-  .timeline-item:nth-child(odd),
-  .timeline-item:nth-child(even) {
+  .timeline-item { margin: 0 0 26px; }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-item:nth-child(odd) .timeline-head,
+  .timeline-item:nth-child(odd) .timeline-body,
+  .timeline-item:nth-child(even) .timeline-head,
+  .timeline-item:nth-child(even) .timeline-body {
     width: auto;
-    margin: 0 0 26px;
+    margin: 0;
     padding: 0 0 0 34px;
     text-align: left;
   }
 
-  .timeline-item:last-child { margin-bottom: 0; }
-
-  .timeline-item:nth-child(odd)::before,
-  .timeline-item:nth-child(even)::before { left: 5px; right: auto; }
+  .timeline-item::before { left: 12px; }
 
   .ta-list { columns: 1; }
   .gallery { grid-template-columns: repeat(2, 1fr); }
