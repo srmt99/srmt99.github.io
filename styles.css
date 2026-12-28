@@ -657,10 +657,9 @@ li { margin-bottom: 6px; }
 
   .timeline-item::before { left: 12px; }
 
-  /* On mobile the line is at the left, so "present" sits right of the
-     dot over the content side; shift the current head clear of it. */
-  .timeline-present { left: 30px; }
-  .timeline-item.timeline-item-now:nth-child(odd) .timeline-head { padding-left: 100px; }
+  /* "present" only on wider screens; on mobile it would sit over the
+     content side of the left-hand line. */
+  .timeline-present { display: none; }
 
   .timeline-item:nth-child(odd) .timeline-head { flex-direction: row; }
 
