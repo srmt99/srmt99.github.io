@@ -7,7 +7,7 @@ logo: /data/openpower-logo.png
 logo_alt: Open-Power logo
 ---
 
-<p class="meta">ML Engineer at <a href="https://www.linkedin.com/company/open-power-uk/">Open-Power</a>, renewable energy power generation &middot; Fall 2023 &ndash; Fall 2025</p>
+<p class="meta">ML Engineer at <a href="https://www.linkedin.com/company/open-power-uk/">Open-Power</a>, renewable energy power generation &middot; Oct 2023 &ndash; Aug 2025</p>
 
 <ul>
   <li>Developed and deployed an <a href="{{ '/projects/solar-tool.html' | relative_url }}">AI-powered dashboard</a> using PyTorch for solar panel detection, achieving over 80% accuracy on UK satellite imagery with vision transformers and custom CNNs.</li>
