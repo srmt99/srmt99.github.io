@@ -320,7 +320,7 @@ li { margin-bottom: 6px; }
 .timeline-item:nth-child(odd) .timeline-head {
   width: 50%;
   margin-right: auto;
-  padding-right: 36px;
+  padding-right: 24px;
 }
 
 .timeline-item:nth-child(odd) .timeline-head {
@@ -332,7 +332,7 @@ li { margin-bottom: 6px; }
 .timeline-item:nth-child(even) .timeline-head {
   width: 50%;
   margin-left: auto;
-  padding-left: 36px;
+  padding-left: 24px;
 }
 
 /* Dot anchored at the same 50% as the line, so it stays centred on it;
@@ -384,6 +384,9 @@ li { margin-bottom: 6px; }
   letter-spacing: 0.04em;
   color: var(--muted);
   white-space: nowrap;
+  /* Pull both neighbours 6px closer: tightens the gap to the logo
+     (flex gap 14px -> 8px) and to the centre dot alike. */
+  margin-inline: -6px;
   order: -1;
 }
 
