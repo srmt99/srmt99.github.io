@@ -10,7 +10,7 @@ It is still served by GitHub Pages from the same repository as before — only t
 The old *srmt99.github.io* address will keep working too.
 
 The redesign is deliberately simple: no heavy framework, just a small Jekyll site that loads
-fast and is easy to tweak. And this blog is the main addition — a place where I can put down
+fast and is easy to tweak. And the thoughts section is the main addition — a place where I can put down
 thoughts on reinforcement learning, AI, and whatever I'm working on, without it having to be
 a polished paper first.
 

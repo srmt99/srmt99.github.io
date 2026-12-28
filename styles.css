@@ -1,4 +1,4 @@
-/* srmt.dev — shared styles for home, blog, and project pages */
+/* srmt.dev — shared styles for home, thoughts, and project pages */
 
 :root {
   --bg: #f8fafc;
@@ -373,7 +373,7 @@ li { margin-bottom: 6px; }
   border-radius: 12px;
 }
 
-/* Blog */
+/* Thoughts */
 .page-head { padding: 56px 0 8px; }
 .page-head p { color: var(--muted); max-width: 680px; }
 

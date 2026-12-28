@@ -9,14 +9,14 @@ GitHub Pages and reachable at both `srmt99.github.io` and `srmt.dev`.
 - `_layouts/default.html` — the page shell (head, header/footer includes)
 - `_layouts/post.html` / `_layouts/project.html` — article wrappers
 - `_includes/header.html`, `footer.html`, `social-links.html` — shared blocks
-- `_posts/` — blog posts (Markdown); `blog/index.html` lists them automatically
+- `_posts/` — thoughts posts (Markdown); `blog/index.html` (route stays `/blog/`) lists them automatically
 - `projects/*.md` — project detail pages using the `project` layout
 - `styles.css`, `script.js`, `data/` — static assets, shared by every page
 
 Header, nav, and footer live in exactly one place each. Change them there
 and every page updates.
 
-## Adding a blog post
+## Adding a post to Thoughts
 
 Create `_posts/<YYYY-MM-DD>-<slug>.md`:
 
@@ -24,7 +24,7 @@ Create `_posts/<YYYY-MM-DD>-<slug>.md`:
 ---
 layout: post
 title: My post title
-description: One sentence used on the blog index and in search results.
+description: One sentence used on the Thoughts index and in search results.
 permalink: /blog/<slug>/
 ---
 
@@ -33,7 +33,7 @@ Images: put files in `data/` and reference them as
 `{{ '/data/your-image.jpg' | relative_url }}`.
 ```
 
-The blog index (`/blog/`) is generated from `site.posts`, newest first —
+The Thoughts index (`/blog/`) is generated from `site.posts`, newest first —
 no manual list editing. Commit and push; GitHub Pages rebuilds automatically.
 
 ## Custom domain (Cloudflare + GitHub Pages)
