@@ -222,7 +222,7 @@ li { margin-bottom: 6px; }
 
 .lead { font-size: 1.12rem; }
 .meta { color: var(--muted); font-size: 0.95rem; }
-.section-intro { color: var(--muted); max-width: 720px; }
+.section-intro { color: var(--muted); }
 
 /* Hero */
 .hero {
