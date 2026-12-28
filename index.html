@@ -4,10 +4,13 @@ layout: default
 <main id="top" class="container">
   <!-- About -->
   <section id="about" class="hero">
-    <img class="avatar" src="{{ '/data/avatar.JPG' | relative_url }}" alt="Portrait of Soroush Mortazavi">
+    <div class="hero-side">
+      <img class="avatar" src="{{ '/data/avatar.JPG' | relative_url }}" alt="Portrait of Soroush Mortazavi">
+      {% include social-links.html %}
+    </div>
     <div>
       <p class="eyebrow">Welcome</p>
-      <h1>Soroush Mortazavi</h1>
+      <h1 class="visually-hidden">Soroush Mortazavi</h1>
       <p class="lead">
         I am a CE graduate from UWaterloo, where I completed my MASc under the supervision of Prof.
         <a href="https://yashpant.github.io/">Yash Vardhan Pant</a> and Prof.
@@ -26,7 +29,6 @@ layout: default
         <li>An over-arching goal for me is to give a system agency so <strong>it learns from its own experience</strong>, evolves at run-time, and becomes more capable every day. This is my long-term ideal.</li>
         <li><strong>Solve real-world problems now:</strong> I also care about applying this tech stack pragmatically to build systems that deliver measurable impact today.</li>
       </ul>
-      {% include social-links.html %}
     </div>
   </section>
 
