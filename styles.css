@@ -398,16 +398,6 @@ li { margin-bottom: 6px; }
 .timeline-body p:last-child,
 .timeline-body ul:last-child { margin-bottom: 0; }
 
-.timeline-img {
-  display: block;
-  width: 280px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  object-fit: cover;
-  margin-bottom: 14px;
-}
-
 /* Company logos in expanded items: uniform height on a white tile so
    transparent/dark wordmarks stay readable in both themes. */
 .timeline-logo {
