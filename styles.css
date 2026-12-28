@@ -345,8 +345,8 @@ li { margin-bottom: 6px; }
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 14px;
-  height: 14px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--surface);
   border: 2px solid var(--muted);
