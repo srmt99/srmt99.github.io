@@ -53,6 +53,15 @@ body {
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.65;
+  /* Sticky footer: column at least viewport height, main grows to fill. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 h1, h2, h3, button {
