@@ -1,7 +1,6 @@
 ---
 layout: experience
 title: Research Assistant (Masters)
-eyebrow: 2yr &middot; University of Waterloo
 description: Research Assistant (Masters) at the University of Waterloo (CL2 Lab) — RL with MCTS and neural networks for linear temporal logic specifications.
 permalink: /experience/uwaterloo/
 logo: /data/uwaterloo-logo.png

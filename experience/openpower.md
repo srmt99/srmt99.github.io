@@ -1,7 +1,6 @@
 ---
 layout: experience
 title: ML Engineer
-eyebrow: 2yr &middot; Open-Power
 description: ML Engineer at Open-Power — solar panel detection dashboard (PyTorch, vision transformers) and a serverless prediction engine on GCP Vertex AI managing 1,000+ custom models.
 permalink: /experience/openpower/
 logo: /data/openpower-logo.png
