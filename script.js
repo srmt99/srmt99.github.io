@@ -33,9 +33,7 @@
 
   function syncThemeToggle() {
     if (!themeToggle) return;
-    var isDark = effectiveTheme() === "dark";
-    themeToggle.setAttribute("aria-pressed", String(isDark));
-    themeToggle.textContent = isDark ? "Light" : "Dark";
+    themeToggle.setAttribute("aria-checked", String(effectiveTheme() === "dark"));
   }
 
   if (themeToggle) {

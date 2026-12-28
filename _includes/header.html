@@ -8,8 +8,14 @@
       <a href="{{ '/' | relative_url }}#projects"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>Projects</a>
       <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{{ '/' | relative_url }}#hobbies">Hobbies</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle day/night mode">Dark</button>
       <a class="nav-cta" href="{{ '/data/CV_Soroush_Mortazavi.pdf' | relative_url }}">CV</a>
+      <button class="theme-switch" id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Toggle day/night mode">
+        <span class="theme-switch-track" aria-hidden="true">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m19.66 19.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.66 4.34-1.41 1.41"></path></svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <span class="theme-switch-knob"></span>
+        </span>
+      </button>
     </nav>
   </div>
 </header>
