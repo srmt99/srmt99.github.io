@@ -7,9 +7,12 @@ GitHub Pages and reachable at both `srmt99.github.io` and `srmt.dev`.
 ## How it's organized
 
 - `_layouts/default.html` — the page shell (head, header/footer includes)
-- `_layouts/post.html` / `_layouts/project.html` — article wrappers
+- `_layouts/project.html` — article wrapper for project/experience detail pages
 - `_includes/header.html`, `footer.html`, `social-links.html` — shared blocks
-- `_posts/` — thoughts posts (Markdown); `blog/index.html` (route stays `/blog/`) lists them automatically
+- `blog/` — redirect stubs only: thoughts posts live in the separate
+  [`srmt99/blog`](https://github.com/srmt99/blog) repo at
+  [blog.srmt.dev](https://blog.srmt.dev), and `/blog/` (plus the old welcome
+  post URL) redirects there
 - `projects/*.md` — project detail pages using the `project` layout
 - `experience/*.md` — experience detail pages using the `experience` layout
   (opened in a new tab from the home-page timeline)
@@ -21,26 +24,11 @@ and every page updates.
 
 ## Adding a post to Thoughts
 
-Create `_posts/<YYYY-MM-DD>-<slug>.md`:
-
-```md
----
-layout: post
-title: My post title
-description: One sentence used on the Thoughts index and in search results.
-permalink: /blog/<slug>/
----
-
-Write in **Markdown** like this.
-Images: put files in `data/` and reference them as
-`{{ '/data/your-image.jpg' | relative_url }}`. Everything in `data/` is
-published exactly as committed — strip image metadata first (e.g.
-`exiftool -all= -overwrite_original data/your-image.jpg`) and never put
-private files there.
-```
-
-The Thoughts index (`/blog/`) is generated from `site.posts`, newest first —
-no manual list editing. Commit and push; GitHub Pages rebuilds automatically.
+Thoughts posts live in the separate [`srmt99/blog`](https://github.com/srmt99/blog)
+repo (served at [blog.srmt.dev](https://blog.srmt.dev)) — see that repo's
+README for how to add a post. This repo only keeps redirect stubs under
+`blog/` so old `/blog/` URLs land there. The header "Thoughts" nav link
+points straight at `https://blog.srmt.dev`.
 
 ## Custom domain (Cloudflare + GitHub Pages)
 
@@ -58,6 +46,11 @@ The site stays on GitHub Pages; `srmt.dev` just points at it.
    | A     | `@`   | `185.199.110.153`         | DNS only (grey cloud) |
    | A     | `@`   | `185.199.111.153`         | DNS only (grey cloud) |
    | CNAME | `www` | `srmt99.github.io`        | DNS only (grey cloud) |
+   | CNAME | `blog` | `srmt99.github.io`       | DNS only (grey cloud) |
+
+   The `blog` record serves the separate `srmt99/blog` project site, which
+   overrides its inherited `srmt.dev/blog` address with its own custom
+   domain (`blog.srmt.dev`, set in that repo's Pages settings / `CNAME`).
 
    Leave **"Proxy imported DNS records" off** — the file also tags every
    record `cf-proxied:false`. GitHub Pages provides its own TLS certificate.
