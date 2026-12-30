@@ -78,7 +78,7 @@ deploy step. Pages serves it at `srmt.dev` via the custom domain above.
 
 1. Make your edit.
 2. If `styles.css` or `script.js` changed, bump the `?v=NN` query on
-   **both** asset links in `_layouts/default.html` (currently `v36`) —
+   **both** asset links in `_layouts/default.html` (currently `v37`) —
    otherwise browsers/CDN keep serving the stale cached files.
 3. Optional sanity check: `bundle exec jekyll build` (with the Homebrew
    Ruby `PATH` from "Local preview"). `_site/`, `.jekyll-cache/`, and
