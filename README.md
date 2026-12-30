@@ -72,9 +72,12 @@ templates here deliberately stick to features common to both.
 
 ## Deploying changes
 
-GitHub Pages builds the `main` branch of `srmt99/srmt99.github.io`
-automatically on every push — there is no Actions workflow or manual
-deploy step. Pages serves it at `srmt.dev` via the custom domain above.
+The GitHub Actions workflow in `.github/workflows/pages.yml` builds
+the `main` branch of `srmt99/srmt99.github.io` and deploys it to
+GitHub Pages on every push (Pages source is set to "GitHub Actions";
+migrated from the legacy branch builder on 2026-12-30 after its runs
+stopped acquiring runners). Pages serves it at `srmt.dev` via the
+custom domain above.
 
 1. Make your edit.
 2. If `styles.css` or `script.js` changed, bump the `?v=NN` query on
@@ -84,10 +87,11 @@ deploy step. Pages serves it at `srmt.dev` via the custom domain above.
    Ruby `PATH` from "Local preview"). `_site/`, `.jekyll-cache/`, and
    `Gemfile.lock` are gitignored; delete them before committing if in doubt.
 4. `git add` / `git commit` / `git push origin main`.
-5. Wait for the Pages build to finish (usually ~1 minute), then hard-refresh:
+5. Wait for the "Deploy Jekyll site to Pages" workflow run to
+   succeed (usually ~1 minute), then hard-refresh:
 
    ```sh
-   gh api repos/srmt99/srmt99.github.io/pages --jq .status   # until it prints "built"
+   gh run list --limit 1   # latest run conclusion should be "success"
    ```
 
 This README is excluded in `_config.yml` (`exclude: README.md`), so it
